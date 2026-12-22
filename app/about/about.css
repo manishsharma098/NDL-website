@@ -1,0 +1,434 @@
+@font-face {
+  font-family: "Inter";
+  src: url("/images/about/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+.ab-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.ab .tag {
+  font-size: var(--p);
+  line-height: 1.2;
+}
+.ab-person {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ab-role {
+  font-size: var(--p);
+  line-height: 1.2;
+}
+
+/* ---------- hero ---------- */
+.ab-hero {
+  position: relative;
+  padding: 140px 40px 120px;
+}
+.ab-hero-bg,
+.ab-vision-bg,
+.ab-team-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ab-hero-bg {
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+.ab-hero-row {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.ab-founder {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ab-founder-img {
+  width: 210px;
+  height: 260px;
+  border: 1px solid #000;
+  overflow: hidden;
+}
+.ab-founder-img img,
+.ab-member-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.ab-founder .ab-role {
+  font-size: 16px;
+}
+.ab-founder-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+}
+.ab-center {
+  width: 49%;
+  max-width: 670px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.ab-center-body {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+.ab-intro {
+  font-size: 20px;
+  line-height: 24px;
+}
+.ab-stats {
+  display: flex;
+  gap: 20px;
+}
+.ab-stat {
+  flex: 1 0 0;
+  min-width: 250px;
+  padding: 1px;
+  background: linear-gradient(180deg, #fff 0%, rgba(0, 0, 0, 0) 100%);
+}
+.ab-stat-inner {
+  background: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+.ab-truck {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  align-items: flex-end;
+}
+.ab-truck img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.ab-wide-clip {
+  height: 900px;
+  overflow: hidden;
+}
+.ab-wide-clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- values ---------- */
+.ab-values {
+  position: relative;
+  padding: 120px 40px 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 300px;
+}
+.ab-values-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 692px;
+  height: 701px;
+  opacity: 0.6;
+}
+.ab-values-row {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.ab-value-cell {
+  flex: 1 0 0;
+  width: 1px;
+  height: 357px;
+}
+.ab-value {
+  height: 100%;
+  padding: 1px;
+  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+}
+.ab-value-inner {
+  height: 100%;
+  background: #000;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+.ab-value-icon {
+  width: 60px;
+  height: 60px;
+  flex: none;
+}
+.ab-value-text {
+  height: 135px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ab-value-text p {
+  opacity: 0.7;
+}
+.ab-only-mobile {
+  display: none;
+}
+
+/* ---------- logos ---------- */
+.ab-logos {
+  overflow: hidden;
+}
+.ab-logos-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+.ab-logo-card {
+  width: 300px;
+  height: 160px;
+  flex: none;
+  padding: 1px;
+  background: linear-gradient(180deg, #fff 0%, rgba(31, 31, 31, 0) 100%);
+}
+.ab-logo-card div {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.ab-logo-card .logo-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  text-align: center;
+  padding: 0 16px;
+}
+.ab-logo-card img {
+  width: 140px;
+  height: 41px;
+  object-fit: contain;
+}
+
+/* ---------- vision & mission ---------- */
+.ab-vision {
+  position: relative;
+  padding: 120px 40px;
+}
+.ab-vision-bg {
+  mix-blend-mode: color-burn;
+  opacity: 0.2;
+  z-index: 1;
+}
+.ab-vision-inner {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.ab-vision-img {
+  height: 600px;
+  overflow: hidden;
+}
+.ab-vision-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-vision-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ab-vm {
+  padding: 1px;
+  background: linear-gradient(180deg, #a5a5a5 0%, rgba(0, 0, 0, 0) 100%);
+}
+.ab-vm-inner {
+  background: #000;
+  padding: 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 120px;
+}
+.ab-vm-title {
+  width: 200px;
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+.ab-vm-text {
+  flex: 1 0 0;
+  width: 1px;
+  font-family: "Inter", var(--font-text);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+/* ---------- team ---------- */
+.ab-team {
+  position: relative;
+  background: #000;
+  padding: 120px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+.ab-team-bg {
+  mix-blend-mode: color-burn;
+  opacity: 0.4;
+}
+.ab-team .head,
+.ab-team-cards {
+  position: relative;
+}
+.ab-team-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 20px;
+}
+.ab-member {
+  flex: 1 0 0;
+  width: 1px;
+  min-width: 300px;
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ab-member-img {
+  flex: 1 0 0;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1439px) {
+  .ab-founder-img {
+    width: 100%;
+  }
+  .ab-center-body,
+  .ab-vm-inner {
+    gap: 80px;
+  }
+  .ab-stats,
+  .ab-values-row {
+    flex-wrap: wrap;
+  }
+  .ab-wide-clip {
+    height: 800px;
+  }
+  .ab-values,
+  .ab-team {
+    gap: 80px;
+    padding: 80px 40px;
+  }
+  .ab-vision {
+    padding: 80px 40px;
+  }
+  .ab-vision-img {
+    height: 500px;
+  }
+  .ab-value-cell {
+    min-width: 250px;
+  }
+  .ab-team-cards {
+    gap: 80px 20px;
+  }
+  .ab-member {
+    min-width: 240px;
+    max-width: 350px;
+    height: 450px;
+  }
+  .ab-only-desktop {
+    display: none;
+  }
+  .ab-only-mobile {
+    display: flex;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 809px) {
+  .ab-hero {
+    padding: 140px 20px 80px;
+  }
+  .ab-hero-row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .ab-founder,
+  .ab-truck,
+  .ab-center {
+    width: 100%;
+    flex: none;
+  }
+  .ab-founder-img {
+    height: 400px;
+  }
+  .ab-center-body {
+    gap: 20px;
+  }
+  .ab-values,
+  .ab-team {
+    gap: 40px;
+    padding: 80px 20px;
+  }
+  .ab-vision {
+    padding: 80px 20px;
+  }
+  .ab-vision-img {
+    height: 300px;
+  }
+  .ab-value-cell {
+    min-width: 300px;
+  }
+  .ab-vm-inner {
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+  }
+  .ab-vm-text {
+    flex: none;
+    width: 100%;
+  }
+  .ab-team-cards {
+    gap: 40px 20px;
+  }
+  .ab-member {
+    min-width: 300px;
+    max-width: none;
+    height: 430px;
+  }
+}

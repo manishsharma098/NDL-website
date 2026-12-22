@@ -1,0 +1,197 @@
+/* ---------- contact page ---------- */
+.contact {
+  padding: 140px 0 120px;
+}
+.ct-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  overflow: hidden;
+}
+.ct-form .p-lg {
+  display: block;
+}
+
+/* inquiry checkboxes */
+.ct-left {
+  width: 35%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ct-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--h3);
+  line-height: 1.2;
+}
+.ct-star {
+  display: inline-block;
+}
+.ct-check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+.ct-check span {
+  flex: 1;
+  user-select: none;
+}
+.ct-check input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid #fff;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.ct-check input::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M 4 8 L 6.5 10.5 L 11.5 5.5' fill='none' stroke-width='2' stroke='white' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><path d='M 4 8 L 6.5 10.5 L 11.5 5.5' fill='none' stroke-width='2' stroke='white' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    center / contain no-repeat;
+}
+.ct-check input:checked {
+  background: var(--red);
+}
+.ct-check input:checked::before {
+  opacity: 1;
+}
+.ct-check input:focus-visible {
+  outline: none;
+  border-color: #5a7550;
+}
+
+/* text fields */
+.ct-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.ct-row {
+  display: flex;
+  gap: 20px;
+}
+.ct-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ct-input {
+  display: block;
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  outline: 1px solid #a5a5a5;
+  outline-offset: -1px;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.4;
+  transition: outline-color 0.2s var(--ease);
+}
+.ct-input::placeholder {
+  color: #a5a5a5;
+}
+.ct-input:focus {
+  outline-color: #fff;
+}
+.ct-textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* submit (Framer "Button form": default / disabled / loading / success) */
+.ct-submit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1px;
+  background: linear-gradient(180deg, #a5a5a5 0%, #000 100%);
+  transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
+}
+.ct-submit-inner {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #000;
+  color: #fff;
+  transition: color 0.2s var(--ease);
+}
+.ct-submit--default:hover .ct-submit-inner {
+  color: rgb(245, 235, 222);
+}
+.ct-submit--disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ct-submit--disabled .ct-submit-inner {
+  color: #6b6b6b;
+}
+.ct-submit--success,
+.ct-submit--loading {
+  cursor: default;
+}
+.ct-submit--loading {
+  background: transparent;
+}
+.ct-spinner {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  -webkit-mask: url("/images/contact/spinner.svg") center / cover no-repeat;
+  mask: url("/images/contact/spinner.svg") center / cover no-repeat;
+}
+.ct-spinner i {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 7deg, #fff 342deg);
+  animation: ct-spin 1s linear infinite;
+}
+@keyframes ct-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1439px) {
+  .ct-left {
+    width: 39%;
+  }
+}
+@media (max-width: 809px) {
+  .contact {
+    padding-bottom: 40px;
+  }
+  .ct-form,
+  .ct-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ct-left {
+    width: 100%;
+  }
+  .ct-check input {
+    width: 20px;
+    height: 20px;
+  }
+}

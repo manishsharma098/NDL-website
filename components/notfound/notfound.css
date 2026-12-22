@@ -1,0 +1,40 @@
+/* ---------- 404 ---------- */
+.nf {
+  max-width: 1600px;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 100px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+.nf-inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+.nf-title {
+  width: 100%;
+}
+.nf-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--h3);
+  line-height: 1.2;
+  white-space: pre;
+}
+.nf-text {
+  width: 100%;
+}
+/* the 404 CTA uses the 20px label size */
+.nf-btn .btn-inner {
+  font-size: 20px;
+  line-height: 24px;
+}
+.nf-btn .btn-text {
+  height: 24px;
+}

@@ -1,0 +1,367 @@
+/* ---------- service detail pages ---------- */
+
+/* the original's "Key benefits" list is set in Framer's default Inter */
+@font-face {
+  font-family: "Inter";
+  src: url("/images/service/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/*
+  Type presets of these pages use their own breakpoints (1200 / 810),
+  so they are defined here instead of using the global scale.
+*/
+.sd-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 1;
+  letter-spacing: -6px;
+  text-transform: uppercase;
+}
+.sd-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 1.1;
+  width: 100%;
+}
+.sd-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.sd-text {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.sd-small {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+@media (max-width: 1439px) {
+  .sd-h2 {
+    font-size: 60px;
+  }
+  .sd-text {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1199px) {
+  .sd-h1 {
+    font-size: 100px;
+    letter-spacing: -4px;
+  }
+  .sd-h2 {
+    font-size: 40px;
+  }
+  .sd-h3 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 809px) {
+  .sd-h1 {
+    font-size: 60px;
+    letter-spacing: -1.2px;
+  }
+  .sd-h3 {
+    font-size: 20px;
+  }
+  .sd-text {
+    font-size: 16px;
+  }
+  .sd-small {
+    font-size: 14px;
+  }
+}
+
+/* ---------- hero ---------- */
+.sd-hero {
+  position: relative;
+  height: 600px;
+  padding: 140px 40px 120px;
+  display: flex;
+  align-items: center;
+}
+.sd-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sd-hero-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 65%;
+  background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 100%);
+}
+.sd-hero-content {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 0;
+  max-width: 1600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.sd-hero .sd-h1 {
+  width: 70%;
+}
+/* the original's Load Transport page uses a shorter hero on tablet */
+@media (min-width: 810px) and (max-width: 1439px) {
+  .sd-hero--detail-service-4 {
+    height: 500px;
+  }
+}
+
+@media (max-width: 809px) {
+  .sd-hero {
+    height: 85vh;
+    padding: 140px 20px 40px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+  .sd-hero-content {
+    flex: none;
+    width: 100%;
+  }
+  .sd-hero .sd-h1 {
+    width: 100%;
+  }
+  .sd-hero .tag {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+}
+
+/* ---------- main ---------- */
+.sd-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 120px;
+  padding: 120px 40px;
+  overflow: clip;
+}
+
+/* info cards */
+.sd-cards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 1600px;
+}
+.sd-card {
+  flex: 1 0 0;
+  width: 1px;
+  height: 318px;
+  display: flex;
+  padding: 1px 1px 0;
+  background: linear-gradient(180deg, #a5a5a5 0%, rgba(255, 255, 255, 0) 80%);
+}
+.sd-card-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 20px;
+  background: var(--bg);
+}
+.sd-card-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.sd-card-icon {
+  width: 60px;
+  height: 60px;
+  flex: none;
+}
+.sd-card-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sd-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sd-badge {
+  padding: 12px;
+  background: var(--black);
+  white-space: nowrap;
+}
+
+/* content + sticky form */
+.sd-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 120px;
+  width: 100%;
+  max-width: 1600px;
+}
+.sd-content {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 80px;
+  overflow: clip;
+}
+.sd-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sd-list {
+  list-style: none;
+  position: relative;
+}
+.sd-list li {
+  padding-inline-start: 2ch;
+}
+.sd-list li::before {
+  content: "•";
+  position: absolute;
+  inset-inline-start: 0;
+}
+.sd-benefits {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.sd-next .btn-inner {
+  padding-left: 6px;
+  font-size: var(--sd-next-fs);
+  line-height: 1.2;
+}
+.sd-next .btn-text {
+  height: calc(var(--sd-next-fs) * 1.2);
+}
+
+/* form */
+.sd-form {
+  position: sticky;
+  top: 120px;
+  z-index: 1;
+  flex: none;
+  width: 32%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  background: var(--black);
+}
+.sd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sd-input {
+  display: block;
+  width: 100%;
+  height: calc(18px * 1.4 + 40px);
+  padding: 20px 24px;
+  background: transparent;
+  border: 1px solid #a5a5a5;
+  border-radius: 0;
+  outline: none;
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--white);
+  transition: border-color 0.2s var(--ease);
+}
+.sd-input::placeholder {
+  color: #a5a5a5;
+}
+.sd-input:focus {
+  border-color: var(--white);
+}
+.sd-textarea {
+  height: auto;
+  min-height: 160px;
+  resize: vertical;
+}
+.sd-submit {
+  display: flex;
+  width: 100%;
+  padding: 1px;
+  background: linear-gradient(180deg, #a5a5a5 0%, #000 100%);
+}
+.sd-submit-inner {
+  flex: 1;
+  padding: 16px;
+  background: var(--black);
+  text-align: center;
+  color: var(--white);
+}
+
+@media (max-width: 1439px) {
+  .sd-cards {
+    flex-wrap: wrap;
+  }
+  .sd-card {
+    min-width: 300px;
+  }
+  .sd-body {
+    gap: 80px;
+  }
+  .sd-form {
+    width: 40%;
+  }
+}
+
+@media (max-width: 809px) {
+  .sd-main {
+    gap: 40px;
+    padding: 80px 20px;
+  }
+  .sd-cards {
+    flex-direction: column;
+  }
+  .sd-card {
+    /* no load animation on phones */
+    opacity: 1 !important;
+    transform: none !important;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 199px;
+  }
+  .sd-card:last-child {
+    height: 318px;
+  }
+  .sd-card-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .sd-body {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .sd-content {
+    gap: 40px;
+    min-width: 260px;
+  }
+  .sd-form {
+    position: relative;
+    top: auto;
+    flex: 1 0 0;
+    width: 1px;
+    min-width: 260px;
+  }
+}

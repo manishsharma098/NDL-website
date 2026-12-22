@@ -1,0 +1,148 @@
+/* ---------- pricing page ---------- */
+.pricing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 120px var(--gutter);
+  overflow: clip;
+}
+.pricing-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(-180deg);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.pricing-head {
+  position: relative;
+  gap: 20px;
+}
+.pricing-head .h1 {
+  white-space: pre;
+}
+.pricing-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 670px;
+  max-width: 100%;
+}
+
+/* card */
+.plan.fade-border {
+  background: linear-gradient(180deg, #a5a5a5 0%, rgba(0, 0, 0, 0) 100%);
+}
+.plan-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--black);
+}
+.plan-label,
+.plan-body {
+  flex: 1 0 0;
+  width: 1px;
+  min-width: 280px;
+  height: 338px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.plan-label {
+  padding: 20px;
+  background: var(--bg);
+  overflow: clip;
+}
+.plan--red .plan-label {
+  background: var(--red);
+}
+.plan-label > *,
+.plan-body > p {
+  width: 100%;
+}
+.pr-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.plan-price {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+.plan-amount {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 1.1;
+}
+.plan-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 250px;
+}
+.plan-item .p {
+  white-space: pre;
+}
+.plan-check {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: block;
+}
+
+/* wide (enterprise) card: label on top, body below */
+.plan--wide .plan-inner {
+  flex-direction: column;
+}
+.plan--wide .plan-label,
+.plan--wide .plan-body {
+  flex: none;
+  width: 100%;
+}
+.plan--wide .plan-body {
+  height: auto;
+  justify-content: center;
+  gap: 40px;
+}
+
+@media (max-width: 1439px) {
+  .plan-amount {
+    font-size: 60px;
+  }
+}
+@media (max-width: 1199px) {
+  .pr-h3 {
+    font-size: 26px;
+  }
+  .plan-amount {
+    font-size: 40px;
+  }
+}
+@media (max-width: 809px) {
+  .pricing {
+    padding-bottom: 80px;
+  }
+  .pr-h3 {
+    font-size: 20px;
+  }
+}
