@@ -2,6 +2,7 @@ import Link from "next/link";
 import { contact, contactActions, mailHref } from "@/lib/contact";
 import { PixelArrow } from "./icons";
 import Reveal from "./Reveal";
+import WhatsAppLink from "./WhatsAppLink";
 
 const cols = [
   {
@@ -33,19 +34,25 @@ export default function Footer() {
           <div>
             <p className="footer-chat-kicker">Need a truck or a quote?</p>
             <h2 className="h2">Message NDL directly.</h2>
-            <p className="p-lg">WhatsApp or email, whichever app you already use. We reply from there.</p>
+            <p className="p-lg">WhatsApp, Telegram, Facebook, Instagram, or email. Chat with Manish on the app you already use.</p>
           </div>
           <div className="footer-chat-actions">
-            {actions.map((action) => (
-              <a
-                key={action.name}
-                className={`footer-chat-btn footer-chat-btn--${action.name}`}
-                href={action.href}
-                {...(action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              >
-                {action.label}
-              </a>
-            ))}
+            {actions.map((action) =>
+              action.name === "whatsapp" ? (
+                <WhatsAppLink key={action.name} className={`footer-chat-btn footer-chat-btn--${action.name}`}>
+                  {action.label}
+                </WhatsAppLink>
+              ) : (
+                <a
+                  key={action.name}
+                  className={`footer-chat-btn footer-chat-btn--${action.name}`}
+                  href={action.href}
+                  {...(action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {action.label}
+                </a>
+              ),
+            )}
           </div>
         </div>
 
@@ -76,14 +83,21 @@ export default function Footer() {
                 </Reveal>
                 {c.links.map((l, i) => (
                   <Reveal key={l.label} x={-100} delay={0.08 * (i + 1)}>
-                    <Link
-                      href={l.href}
-                      className="footer-link roll"
-                      {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                    >
-                      <span>{l.label}</span>
-                      <span aria-hidden>{l.label}</span>
-                    </Link>
+                    {l.href.startsWith("https://wa.me") ? (
+                      <WhatsAppLink className="footer-link roll">
+                        <span>{l.label}</span>
+                        <span aria-hidden>{l.label}</span>
+                      </WhatsAppLink>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="footer-link roll"
+                        {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                      >
+                        <span>{l.label}</span>
+                        <span aria-hidden>{l.label}</span>
+                      </Link>
+                    )}
                   </Reveal>
                 ))}
               </div>

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useRef, useState, type FormEvent } from "react";
 import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
+import { sendInquiry } from "@/lib/send-inquiry";
 
 const inquiries = [
   "Full Truck Load",
@@ -13,11 +14,11 @@ const inquiries = [
   "General Inquiry",
 ];
 
-type Status = "idle" | "loading" | "success";
+type Status = "idle" | "loading" | "success" | "error";
 
 const ease = [0.44, 0, 0.56, 1] as const;
 
-/** Client-side contact form: submit stays disabled until required fields are valid, then shows loading → "Thank you". */
+/** Contact form: sends the inquiry to the NDL Logistics inbox. */
 export default function ContactForm() {
   const ref = useRef<HTMLFormElement>(null);
   const [valid, setValid] = useState(false);
@@ -25,18 +26,32 @@ export default function ContactForm() {
 
   const check = () => setValid(ref.current?.checkValidity() ?? false);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!valid || status !== "idle") return;
+    if (!valid || status === "loading") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
     setStatus("loading");
-    setTimeout(() => {
+    try {
+      await sendInquiry({
+        name: String(data.get("name") ?? ""),
+        email: String(data.get("email") ?? ""),
+        company: String(data.get("company") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        details: String(data.get("details") ?? ""),
+        inquiry: data.getAll("inquiry").map(String).join(", "),
+        source: "Contact page",
+      });
       setStatus("success");
-      ref.current?.reset();
+      form.reset();
       setValid(false);
-    }, 1200);
+    } catch {
+      setStatus("error");
+    }
   };
 
-  const variant = status === "loading" ? "loading" : status === "success" ? "success" : valid ? "default" : "disabled";
+  const variant =
+    status === "loading" ? "loading" : status === "success" ? "success" : status === "error" ? "error" : valid ? "default" : "disabled";
 
   return (
     <form ref={ref} className="ct-form" onSubmit={submit} onInput={check} noValidate>
@@ -84,7 +99,7 @@ export default function ContactForm() {
         <button
           type="submit"
           className={`ct-submit ct-submit--${variant}`}
-          disabled={variant !== "default"}
+          disabled={variant === "disabled" || variant === "loading" || variant === "success"}
           aria-live="polite"
         >
           {variant === "loading" ? (
@@ -93,7 +108,7 @@ export default function ContactForm() {
             </span>
           ) : (
             <span className="ct-submit-inner">
-              <span className="p-lg">{variant === "success" ? "Thank you" : "SUBMIT"}</span>
+              <span className="p-lg">{variant === "success" ? "Thank you" : variant === "error" ? "TRY AGAIN" : "SUBMIT"}</span>
             </span>
           )}
         </button>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { contactActions } from "@/lib/contact";
 import "./contact.css";
 
@@ -13,17 +14,21 @@ export default function ContactPage() {
     <header className="contact">
       <div className="container">
         <div className="contact-direct">
-          <p className="p-lg">Prefer WhatsApp or email? Reach us directly.</p>
+          <p className="p-lg">Reach Manish on WhatsApp, Telegram, Facebook, Instagram, or email.</p>
           <div className="contact-direct-actions">
-            {contactActions().map((action) => (
-              <a
-                key={action.name}
-                href={action.href}
-                {...(action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              >
-                {action.label}
-              </a>
-            ))}
+            {contactActions().map((action) =>
+              action.name === "whatsapp" ? (
+                <WhatsAppLink key={action.name}>{action.label}</WhatsAppLink>
+              ) : (
+                <a
+                  key={action.name}
+                  href={action.href}
+                  {...(action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {action.label}
+                </a>
+              ),
+            )}
           </div>
         </div>
         <ContactForm />

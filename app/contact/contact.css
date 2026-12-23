@@ -150,6 +150,9 @@
 .ct-submit--loading {
   cursor: default;
 }
+.ct-submit--error {
+  cursor: pointer;
+}
 .ct-submit--loading {
   background: transparent;
 }

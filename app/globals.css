@@ -339,13 +339,12 @@ img {
   place-items: center;
   transition: background 0.3s var(--ease);
 }
-.social-box i {
-  width: 20px;
-  height: 20px;
-  background: #fff;
+.social-box img {
+  width: 22px;
+  height: 22px;
 }
 .social:hover .social-box {
-  background: var(--red);
+  background: #1a1a1a;
 }
 
 /* ---------- nav ---------- */
@@ -581,9 +580,14 @@ img {
   letter-spacing: 0.04em;
 }
 .footer-chat-btn--whatsapp,
-.contact-direct-actions a[href^="https://wa.me"] {
+.contact-direct-actions a[href^="https://api.whatsapp.com"] {
   background: #1f8f4e;
   border-color: #1f8f4e;
+}
+.footer-chat-btn--telegram,
+.contact-direct-actions a[href^="https://t.me"] {
+  background: #229ed9;
+  border-color: #229ed9;
 }
 .footer-chat-btn--mail,
 .contact-direct-actions a[href^="mailto:"] {
@@ -609,9 +613,11 @@ img {
   gap: 12px;
 }
 .contact-dock-toggle {
-  min-width: 84px;
+  min-width: 118px;
   height: 52px;
   padding: 0 18px;
+  display: grid;
+  place-items: center;
   border-radius: 999px;
   background: var(--red);
   color: #fff;
@@ -619,6 +625,10 @@ img {
   font-weight: 700;
   letter-spacing: 0.06em;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.contact-dock.open .contact-dock-toggle {
+  min-width: 96px;
+  background: #2a2a2a;
 }
 .contact-dock-panel {
   width: min(320px, calc(100vw - 32px));
@@ -632,10 +642,15 @@ img {
   font-size: 13px;
 }
 .contact-dock-title {
-  margin: 6px 0 14px;
+  margin: 6px 0 4px;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.15;
+}
+.contact-dock-phone {
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
 }
 .contact-dock-list {
   display: flex;
@@ -656,10 +671,9 @@ img {
   place-items: center;
   background: #fff;
 }
-.contact-dock-icon i {
-  width: 20px;
-  height: 20px;
-  background: #111;
+.contact-dock-icon img {
+  width: 22px;
+  height: 22px;
 }
 .contact-dock-link strong,
 .contact-dock-link em {
@@ -670,12 +684,6 @@ img {
   font-style: normal;
   color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
-}
-.contact-dock-note {
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 13px;
-  line-height: 1.4;
 }
 
 @media (max-width: 1439px) {

@@ -2,18 +2,33 @@
 
 import { motion } from "motion/react";
 import { useState, type FormEvent } from "react";
+import { sendInquiry } from "@/lib/send-inquiry";
 
 const ease = [0.44, 0, 0.56, 1] as const;
 
-/** "Start your project" request form (client-side only, nothing is sent). */
+/** Pickup request form: sends the inquiry to the NDL Logistics inbox. */
 export default function ServiceForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">("idle");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    e.currentTarget.reset();
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+    if (status === "loading") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus("loading");
+    try {
+      await sendInquiry({
+        name: String(data.get("name") ?? ""),
+        email: String(data.get("email") ?? ""),
+        details: String(data.get("detail") ?? ""),
+        source: "Service page",
+      });
+      form.reset();
+      setStatus("sent");
+      setTimeout(() => setStatus("idle"), 3000);
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -39,7 +54,9 @@ export default function ServiceForm() {
         <textarea className="sd-input sd-textarea" name="detail" placeholder="Pickup, drop, goods, and preferred date" required />
       </label>
       <button type="submit" className="sd-submit">
-        <span className="sd-submit-inner sd-text">{sent ? "THANK YOU" : "SUBMIT"}</span>
+        <span className="sd-submit-inner sd-text">
+          {status === "loading" ? "SENDING" : status === "sent" ? "THANK YOU" : status === "error" ? "TRY AGAIN" : "SUBMIT"}
+        </span>
       </button>
     </motion.form>
   );
